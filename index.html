@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kortech — Websites That Work 24/7 | Nigeria's Premier Web Studio</title>
+  <!-- Google Fonts: Instrument Serif + Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ---------- Custom Variables & Base ---------- */
+    :root {
+      --background: 201 100% 13%;
+      --foreground: 0 0% 100%;
+      --muted-foreground: 240 4% 66%;
+      --primary: 0 0% 100%;
+      --border: 0 0% 18%;
+      --font-display: 'Instrument Serif', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    * {
+      border-color: hsl(var(--border));
+    }
+    body {
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: var(--font-body);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .text-foreground { color: hsl(var(--foreground)); }
+    .text-muted-foreground { color: hsl(var(--muted-foreground)); }
+    
+    /* ---------- Glassmorphic & Liquid Effects ---------- */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.08), 0 8px 20px -8px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .liquid-glass:hover {
+      transform: scale(1.02);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), 0 12px 28px -8px rgba(0,0,0,0.5);
+    }
+    .nav-glass {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      box-shadow: 0 8px 24px -12px rgba(0,0,0,0.4);
+    }
+    .glass-card {
+      background: rgba(10, 10, 20, 0.45);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2rem;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px);
+      background: rgba(20, 25, 45, 0.55);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+    }
+    
+    /* ---------- Animations ---------- */
+    @keyframes fade-rise {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-rise { animation: fade-rise 0.7s ease forwards; }
+    .animate-fade-rise-delay { animation: fade-rise 0.7s ease 0.2s forwards; opacity: 0; animation-fill-mode: forwards; }
+    .animate-fade-rise-delay-2 { animation: fade-rise 0.7s ease 0.35s forwards; opacity: 0; animation-fill-mode: forwards; }
+    
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-container {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+    
+    @keyframes gentle-bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+    .scroll-bounce {
+      animation: gentle-bounce 2s infinite;
+    }
+    
+    /* ---------- Preloader ---------- */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: hsl(201, 100%, 10%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+    }
+    .loader-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top: 4px solid #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .preloader-text {
+      margin-top: 20px;
+      font-family: var(--font-body);
+      letter-spacing: 2px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    .font-display {
+      font-family: var(--font-display);
+    }
+    .whatsapp-btn {
+      transition: all 0.2s ease;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.02);
+      background: #25D36620;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="flex flex-col items-center">
+      <div class="loader-spinner"></div>
+      <div class="preloader-text mt-4">CRAFTING DIGITAL EXCELLENCE</div>
+    </div>
+  </div>
+
+  <!-- Background Video -->
+  <video autoplay loop muted playsinline class="fixed top-0 left-0 w-full h-full object-cover z-0" preload="auto">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" type="video/mp4">
+  </video>
+
+  <!-- Hidden Background Music (autoplay attempt) -->
+  <audio id="bgMusic" loop preload="auto" autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2023/05/15/audio_2c3a6b5c2d.mp3?filename=calm-ambient-10423.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Main Content -->
+  <div class="relative z-10 flex flex-col" id="mainContent" style="opacity: 0; transition: opacity 0.6s ease;">
+    <!-- Glassmorphic Navigation -->
+    <div class="w-full flex justify-center pt-6 px-4 md:px-8 sticky top-4 z-30">
+      <div class="nav-glass flex items-center justify-between w-full max-w-6xl mx-auto px-5 py-2.5 md:px-7 md:py-3">
+        <span class="text-2xl md:text-3xl tracking-tight font-display text-foreground">Kortech<sup class="text-xs align-super ml-0.5 text-muted-foreground">®</sup></span>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#" class="text-sm font-medium text-foreground/90 hover:text-white transition">Home</a>
+          <a href="#services" class="text-sm text-muted-foreground hover:text-white transition">Services</a>
+          <a href="#work" class="text-sm text-muted-foreground hover:text-white transition">Why Us</a>
+          <a href="#process" class="text-sm text-muted-foreground hover:text-white transition">Process</a>
+          <a href="#contact" class="text-sm text-muted-foreground hover:text-white transition">Contact</a>
+        </div>
+        <a href="https://wa.me/2349134380021?text=Hello%2C%20I'm%20interested%20in%20your%20service" target="_blank" class="liquid-glass rounded-full px-5 py-2 text-sm font-medium text-foreground hover:scale-[1.02] inline-flex items-center gap-2 transition-all">
+          <i class="fab fa-whatsapp text-base"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="flex flex-col items-center justify-center min-h-[90vh] text-center px-6 pt-28 pb-16 md:py-32">
+      <div class="max-w-6xl mx-auto">
+        <p class="text-muted-foreground tracking-wide text-sm md:text-base uppercase mb-4 animate-fade-rise">Nigeria's Premier Web Development Studio</p>
+        <h1 class="animate-fade-rise text-5xl sm:text-7xl md:text-8xl leading-[0.95] tracking-[-2.46px] font-display text-foreground max-w-5xl mx-auto">
+          Websites That<br>Work For You <span class="text-muted-foreground">24/7</span>
+        </h1>
+        <p class="animate-fade-rise-delay text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto mt-6 leading-relaxed">
+          From business websites to e‑commerce stores and SaaS platforms — we build fast, modern digital systems that grow your business around the clock.
+        </p>
+        <div class="animate-fade-rise-delay-2 flex flex-wrap justify-center gap-8 sm:gap-12 mt-12">
+          <div><span class="text-3xl md:text-4xl font-bold text-foreground">966+</span><p class="text-sm text-muted-foreground">Businesses</p></div>
+          <div><span class="text-3xl md:text-4xl font-bold text-foreground">24/7</span><p class="text-sm text-muted-foreground">Always On</p></div>
+          <div><span class="text-3xl md:text-4xl font-bold text-foreground">96%</span><p class="text-sm text-muted-foreground">Satisfaction</p></div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:block">
+          <div class="scroll-bounce flex flex-col items-center text-muted-foreground text-xs tracking-wider"><span>SCROLL</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-container w-full py-4 border-y border-white/10 bg-black/20 backdrop-blur-sm my-4">
+      <div class="marquee-track flex gap-8 text-sm font-medium text-muted-foreground uppercase tracking-wide">
+        <span>Business Websites ◆</span><span>E‑Commerce Stores ◆</span><span>Web Apps & SaaS ◆</span>
+        <span>Investment Platforms ◆</span><span>Logistics Systems ◆</span><span>Portfolio Websites ◆</span>
+        <span>Business Websites ◆</span><span>E‑Commerce Stores ◆</span><span>Web Apps & SaaS ◆</span>
+        <span>Investment Platforms ◆</span><span>Logistics Systems ◆</span><span>Portfolio Websites ◆</span>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-4xl md:text-6xl font-display tracking-tight">Every Website<br><span class="text-muted-foreground">Your Business Needs</span></h2>
+        <p class="text-muted-foreground max-w-2xl mx-auto mt-4">Whatever your goal — we build a digital solution that delivers real, measurable results.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div class="glass-card p-6 rounded-2xl"><div class="text-4xl mb-3">🏢</div><h3 class="text-xl font-semibold font-display">Business Websites</h3><p class="text-muted-foreground text-sm mt-2">Make your brand look professional. When customers search, they find you instantly.</p><a href="#" class="inline-flex text-sm text-foreground/80 hover:text-white mt-4 gap-1">Learn more →</a></div>
+        <div class="glass-card p-6 rounded-2xl"><div class="text-4xl mb-3">🛒</div><h3 class="text-xl font-semibold font-display">E‑Commerce Stores</h3><p class="text-muted-foreground text-sm mt-2">Let customers browse, cart & pay online. Your store sells 24/7 even while you sleep.</p><a href="#" class="inline-flex text-sm text-foreground/80 hover:text-white mt-4 gap-1">Learn more →</a></div>
+        <div class="glass-card p-6 rounded-2xl"><div class="text-4xl mb-3">⚙️</div><h3 class="text-xl font-semibold font-display">Web Apps & SaaS</h3><p class="text-muted-foreground text-sm mt-2">Custom applications to automate your business and scale infinitely.</p><a href="#" class="inline-flex text-sm text-foreground/80 hover:text-white mt-4 gap-1">Learn more →</a></div>
+        <div class="glass-card p-6 rounded-2xl"><div class="text-4xl mb-3">💹</div><h3 class="text-xl font-semibold font-display">Investment Platforms</h3><p class="text-muted-foreground text-sm mt-2">Secure dashboards, real-time tracking for forex, crypto and finance.</p><a href="#" class="inline-flex text-sm text-foreground/80 hover:text-white mt-4 gap-1">Learn more →</a></div>
+        <div class="glass-card p-6 rounded-2xl"><div class="text-4xl mb-3">🚚</div><h3 class="text-xl font-semibold font-display">Logistics Platforms</h3><p class="text-muted-foreground text-sm mt-2">Order placement & real‑time package tracking for modern delivery businesses.</p><a href="#" class="inline-flex text-sm text-foreground/80 hover:text-white mt-4 gap-1">Learn more →</a></div>
+        <div class="glass-card p-6 rounded-2xl"><div class="text-4xl mb-3">🎨</div><h3 class="text-xl font-semibold font-display">Portfolio Websites</h3><p class="text-muted-foreground text-sm mt-2">For freelancers & personal brands. Showcase work and attract high‑value clients.</p><a href="#" class="inline-flex text-sm text-foreground/80 hover:text-white mt-4 gap-1">Learn more →</a></div>
+      </div>
+    </section>
+
+    <!-- Why Kortech + Trust -->
+    <section id="work" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl md:text-6xl font-display tracking-tight">Your Website<br><span class="text-muted-foreground">Never Sleeps</span></h2>
+          <p class="text-muted-foreground mt-4 text-lg">While competitors rely only on WhatsApp and Instagram, your business runs on a powerful system that works every minute of every day.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-8">
+            <div><div class="text-2xl mb-1">⚡</div><h4 class="font-semibold">Lightning Fast</h4><p class="text-sm text-muted-foreground">Optimized for speed — Google ranks you higher, customers don't wait.</p></div>
+            <div><div class="text-2xl mb-1">📱</div><h4 class="font-semibold">100% Mobile Ready</h4><p class="text-sm text-muted-foreground">Over 80% browse on mobile. Every site looks perfect on any screen.</p></div>
+            <div><div class="text-2xl mb-1">🔒</div><h4 class="font-semibold">Enterprise Security</h4><p class="text-sm text-muted-foreground">SSL encryption, secure payments, reliable hosting — trust built-in.</p></div>
+            <div><div class="text-2xl mb-1">📈</div><h4 class="font-semibold">Revenue Focused</h4><p class="text-sm text-muted-foreground">Digital systems engineered to grow your business, not just look pretty.</p></div>
+          </div>
+        </div>
+        <div class="glass-card p-8 rounded-3xl text-center space-y-5">
+          <div class="text-5xl font-bold text-foreground">35%</div>
+          <p class="text-muted-foreground">Average revenue increase when businesses get a professional website vs social media only.</p>
+          <div class="h-px bg-white/20 my-4"></div>
+          <p class="italic text-sm text-muted-foreground">💡 Thousands of businesses still run entirely on WhatsApp and Instagram — leaving money on the table daily.</p>
+          <div class="bg-white/5 rounded-full px-4 py-2 text-xs text-muted-foreground">Trusted by 966+ Nigerian businesses</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <div class="bg-black/30 backdrop-blur-sm py-12 border-y border-white/10 my-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center px-6">
+        <div><div class="text-3xl md:text-4xl font-bold text-foreground">150+</div><div class="text-xs uppercase tracking-wider text-muted-foreground">Projects Delivered</div></div>
+        <div><div class="text-3xl md:text-4xl font-bold text-foreground">+35%</div><div class="text-xs uppercase tracking-wider text-muted-foreground">Revenue Increase</div></div>
+        <div><div class="text-3xl md:text-4xl font-bold text-foreground">24/7</div><div class="text-xs uppercase tracking-wider text-muted-foreground">Uptime Guarantee</div></div>
+        <div><div class="text-3xl md:text-4xl font-bold text-foreground">98%</div><div class="text-xs uppercase tracking-wider text-muted-foreground">Client Satisfaction</div></div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-14"><h2 class="text-4xl md:text-6xl font-display tracking-tight">From Idea To<br><span class="text-muted-foreground">Live Website</span></h2><p class="text-muted-foreground mt-3">Simple, transparent process — no confusion, just results.</p></div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="glass-card p-6 text-center"><div class="text-3xl font-bold text-muted-foreground mb-2">01</div><h3 class="text-xl font-display">Free Consultation</h3><p class="text-sm text-muted-foreground mt-2">Message us on WhatsApp. We listen to your goals and plan your perfect website.</p></div>
+        <div class="glass-card p-6 text-center"><div class="text-3xl font-bold text-muted-foreground mb-2">02</div><h3 class="text-xl font-display">Design & Build</h3><p class="text-sm text-muted-foreground mt-2">Our team creates a modern, branded website tailored to your business.</p></div>
+        <div class="glass-card p-6 text-center"><div class="text-3xl font-bold text-muted-foreground mb-2">03</div><h3 class="text-xl font-display">Review & Approve</h3><p class="text-sm text-muted-foreground mt-2">You see everything before launch. We refine until it's exactly right.</p></div>
+        <div class="glass-card p-6 text-center"><div class="text-3xl font-bold text-muted-foreground mb-2">04</div><h3 class="text-xl font-display">Launch & Support</h3><p class="text-sm text-muted-foreground mt-2">Your site goes live. Ongoing support and training for confident growth.</p></div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <div class="max-w-6xl mx-auto px-6 my-8">
+      <div class="glass-card p-6 md:p-8 rounded-2xl text-center">
+        <div class="text-3xl mb-2">“</div>
+        <p class="text-md md:text-lg italic text-muted-foreground max-w-3xl mx-auto">Kortech built our e‑commerce platform and sales increased 42% in 3 months. Their team is responsive, professional, and truly cares about results.</p>
+        <p class="mt-4 font-semibold text-foreground">— Adeola O., Lagos</p>
+      </div>
+    </div>
+
+    <!-- Final CTA -->
+    <section id="contact" class="py-24 px-6 text-center relative">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-5xl md:text-7xl font-display tracking-tight">Let's Build Something<br><span class="text-muted-foreground">Extraordinary</span></h2>
+        <p class="text-muted-foreground text-lg max-w-2xl mx-auto mt-5">Your next customer is already searching for you online. One message is all it takes.</p>
+        <a href="https://wa.me/2349134380021?text=Hello%2C%20I'm%20interested%20in%20your%20service" target="_blank" class="liquid-glass inline-flex items-center gap-3 rounded-full px-10 py-5 text-base font-medium text-foreground mt-10 hover:scale-[1.02] transition-all shadow-xl whatsapp-btn">
+          <i class="fab fa-whatsapp text-xl"></i> Start on WhatsApp
+        </a>
+        <p class="text-sm text-muted-foreground mt-5">📞 09134380021 | Available 9am–7pm</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 text-center text-sm text-muted-foreground backdrop-blur-sm bg-black/20">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>© 2025 Kortech — Websites That Work 24/7</div>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="#" class="hover:text-white transition"><i class="fab fa-twitter"></i> X</a>
+          <a href="https://wa.me/2349134380021?text=Hello%2C%20I'm%20interested%20in%20your%20service" target="_blank" class="hover:text-white transition"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+        <div>hello@kortech.com</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Preloader: hide when everything is loaded
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      const mainContent = document.getElementById('mainContent');
+      
+      // Fade out preloader
+      if (preloader) {
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 800);
+      }
+      
+      // Show main content with fade-in
+      if (mainContent) {
+        mainContent.style.opacity = '1';
+      }
+      
+      // Attempt to autoplay background music (browser policies may block, but we try)
+      const audio = document.getElementById('bgMusic');
+      if (audio) {
+        audio.volume = 0.35; // gentle volume
+        audio.play().catch(e => console.log('Autoplay was prevented. User interaction may be needed for audio.'));
+      }
+    });
+  </script>
+</body>
+</html>
